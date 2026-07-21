@@ -16,8 +16,15 @@ st.title("My Chat gpt")
 input_text = st.text_input("what question do you have ")
 
 
-# SetUp local LLM
+import streamlit as st
 
+st.write("HF_TOKEN exists:", "HF_TOKEN" in st.secrets)
+
+if "HF_TOKEN" in st.secrets:
+    st.write("First 10 chars:", st.secrets["HF_TOKEN"][:10])
+
+    
+# SetUp local LLM
 llm = HuggingFaceEndpoint(
     repo_id="mistralai/Mistral-7B-Instruct-v0.3",
     huggingfacehub_api_token=st.secrets["HF_TOKEN"],
