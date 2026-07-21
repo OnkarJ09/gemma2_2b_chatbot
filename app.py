@@ -19,7 +19,7 @@ input_text = st.text_input("what question do you have ")
 # SetUp local LLM
 
 llm = HuggingFaceEndpoint(
-    repo_id="google/gemma-2-2b-it",
+    repo_id="mistralai/Mistral-7B-Instruct-v0.3",
     huggingfacehub_api_token=st.secrets["HF_TOKEN"],
 )
 output_parser = StrOutputParser()
