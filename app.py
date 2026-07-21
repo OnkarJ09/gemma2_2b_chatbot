@@ -1,5 +1,6 @@
 from langchain_community.llms import Ollama
 import streamlit as st
+from langchain_huggingface import HuggingFaceEndpoint
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
@@ -17,7 +18,11 @@ input_text = st.text_input("what question do you have ")
 
 
 # SetUp local LLM
-llm = Ollama(model="gemma2:2b")
+
+llm = HuggingFaceEndpoint(
+    repo_id="google/gemma-2-2b-it",
+    huggingfacehub_api_token=st.secrets["HF_TOKEN"],
+)
 output_parser = StrOutputParser()
 
 
